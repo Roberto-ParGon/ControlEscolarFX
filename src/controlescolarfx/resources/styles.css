@@ -1,0 +1,120 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 12 oct. 2025, 10:10:02
+    Author     : Lenovo
+*/
+
+.root-pane {
+    -fx-background-color: #ffffff;
+    -fx-font-family: 'Segoe UI', sans-serif;
+}
+
+.title-header {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.title-main {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a1a1a;
+}
+
+.text-field {
+    -fx-background-color: #f4f4f4;
+    -fx-background-radius: 12;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 12;
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+}
+
+.text-field:focused {
+    -fx-border-color: #1abc9c;
+}
+
+.login-button {
+    -fx-background-color: #1abc9c;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #16a085;
+}
+
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.root-pane-main {
+    -fx-background-color: #f8f8f8;
+}
+
+.header-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 2px 0;
+    -fx-padding: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.professor-info {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.personal-number {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.professor-role {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0078D7;
+    -fx-padding: 0 15px 0 0;
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.logout-button:hover {
+    -fx-opacity: 0.5;
+}
+
+.menu-button {
+    -fx-background-color: #4A90E2;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 20px;
+    -fx-background-radius: 8px;
+    -fx-pref-width: 230px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(74, 144, 226, 0.4), 10, 0, 0, 4);
+}
+
+.menu-button:hover {
+    -fx-background-color: #357ABD;
+    -fx-effect: dropshadow(gaussian, rgba(74, 144, 226, 0.6), 12, 0, 0, 5);
+}
+
+.menu-button:pressed {
+    -fx-background-color: #2A6496;
+    -fx-effect: inherit;
+}
