@@ -5,6 +5,7 @@
 package controlescolarfx.controller;
 
 import controlescolarfx.dominio.ProfesorImp;
+import controlescolarfx.dto.Respuesta;
 import controlescolarfx.interfaz.INotificador;
 import controlescolarfx.pojo.Profesor;
 import controlescolarfx.utilidad.Utilidades;
@@ -70,16 +71,42 @@ public class FXMLAdminProfesorController implements Initializable, INotificador 
     @FXML
     private void clickIrEditar(ActionEvent event) {
         Profesor profesor = tvProfesores.getSelectionModel().getSelectedItem();
-        if(profesor != null){
+        if (profesor != null) {
             irFormulario(profesor);
-        }else{
+        } else {
             Utilidades.mostrarAlertaSimple("Error de selección", "Selecciona un profesor para editar.", Alert.AlertType.WARNING);
         }
-        
+
     }
 
     @FXML
     private void clickIrEliminar(ActionEvent event) {
+
+        Profesor profesor = tvProfesores.getSelectionModel().getSelectedItem();
+        if (profesor != null) {
+            boolean confirmacion = Utilidades.mostrarAlertaConfirmacion("¿Eliminar profesor?", "¿Estás seguro de eliminar la información del profesor " + profesor.getNombre() + "?" + "\nAl eliminar la información ya no se puede recuperar");
+
+            if (confirmacion) {
+                eliminarProfesor(profesor);
+            }
+
+        } else {
+            Utilidades.mostrarAlertaSimple("Error de selección", "Selecciona un profesor para eliminar.", Alert.AlertType.WARNING);
+
+        }
+
+    }
+
+    private void eliminarProfesor(Profesor profesor) {
+        Respuesta respuesta = ProfesorImp.eliminar(profesor.getIdProfesor());
+
+        if (!respuesta.isError()) {
+            Utilidades.mostrarAlertaSimple("Eliminación exitosa.", "La información del profesor(a)" + profesor.getNombre() + " fue eliminada exitosamente.", Alert.AlertType.INFORMATION);
+            cargarInformacionProfesores();
+        } else {
+            Utilidades.mostrarAlertaSimple("Error al eliminar.", respuesta.getMensaje(), Alert.AlertType.ERROR);
+        }
+
     }
 
     private void configurarTabla() {
@@ -127,9 +154,9 @@ public class FXMLAdminProfesorController implements Initializable, INotificador 
 
     @Override
     public void notificarOperacionExitosa(String operacion, String nombre) {
-        System.out.println("Operación:"+operacion+", Nombre: "+nombre);
+        System.out.println("Operación:" + operacion + ", Nombre: " + nombre);
         cargarInformacionProfesores();
-        
+
     }
 
 }

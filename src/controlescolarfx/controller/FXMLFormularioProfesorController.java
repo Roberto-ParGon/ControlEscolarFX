@@ -96,7 +96,14 @@ public class FXMLFormularioProfesorController implements Initializable {
             profesor.setFechaContratacion(dpFechaContratacion.getValue().toString());
             Rol rolSeleccion = cbRol.getSelectionModel().getSelectedItem();
             profesor.setIdRol(rolSeleccion.getIdRol());
-            registrarProfesor(profesor);
+
+            if (profesorEdicion == null) {
+                registrarProfesor(profesor);
+            } else {
+                System.out.println("ID:" + profesorEdicion.getIdProfesor());
+                profesor.setIdProfesor(profesorEdicion.getIdProfesor());
+                editarProfesor(profesor);
+            }
 
         }
 
@@ -145,6 +152,17 @@ public class FXMLFormularioProfesorController implements Initializable {
             Utilidades.mostrarAlertaSimple("Error al registrar", respuesta.getMensaje(), Alert.AlertType.ERROR);
         }
 
+    }
+
+    private void editarProfesor(Profesor profesor) {
+        Respuesta respuesta = ProfesorImp.editar(profesor);
+        if (!respuesta.isError()) {
+            Utilidades.mostrarAlertaSimple("Profesor(a) modificado exitosamente. ", "Profesor(a) " + profesor.getNombre() + " modificado correctamente.", Alert.AlertType.INFORMATION);
+            observador.notificarOperacionExitosa("Modificación", profesor.getNombre());
+            cerrarVentana();
+        } else {
+            Utilidades.mostrarAlertaSimple("Error al modificar", "No se pudo modificar el profesor(a)", Alert.AlertType.ERROR);
+        }
     }
 
     private int obtenerPosicionRol(int idRol) {
