@@ -7,13 +7,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="500.0" prefWidth="800.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="controlescolarfx.controller.FXMLAdminProfesorController">
+<AnchorPane id="AnchorPane" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlescolarfx.controller.FXMLAdminProfesorController">
    <children>
       <Pane prefHeight="69.0" prefWidth="800.0" style="-fx-background-color: #66BB6A;" />
-      <HBox alignment="CENTER" layoutY="69.0" prefHeight="76.0" prefWidth="800.0" spacing="20.0">
+      <HBox alignment="CENTER" layoutY="69.0" prefHeight="76.0" prefWidth="800.0" spacing="4.0">
          <children>
             <TextField fx:id="tfBuscarProfesor" prefHeight="31.0" prefWidth="484.0" promptText="Buscar profesor" />
+            <Button mnemonicParsing="false" onAction="#clicIrSeleccionFoto" text="Foto" />
             <Button mnemonicParsing="false" onAction="#clickIrRegistrar" text="Registrar" />
             <Button mnemonicParsing="false" onAction="#clickIrEditar" text="Editar" />
             <Button mnemonicParsing="false" onAction="#clickIrEliminar" text="Eliminar" />

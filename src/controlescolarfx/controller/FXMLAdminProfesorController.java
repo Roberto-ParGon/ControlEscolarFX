@@ -159,4 +159,35 @@ public class FXMLAdminProfesorController implements Initializable, INotificador 
 
     }
 
+    @FXML
+    private void clicIrSeleccionFoto(ActionEvent event) {
+        Profesor profesor = tvProfesores.getSelectionModel().getSelectedItem();
+
+        if (profesor != null) {
+            irSeleccionarFoto(profesor);
+        } else {
+            Utilidades.mostrarAlertaSimple("Seleccionar un profesor", "Para seleccionar una foto se debe seleccionar un profesor.", Alert.AlertType.WARNING);
+        }
+
+    }
+
+    private void irSeleccionarFoto(Profesor profesor) {
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/controlescolarfx/view/FXMLSeleccionFotografia.fxml"));
+            Parent vista = cargador.load();
+            FXMLSeleccionFotografiaController controlador = cargador.getController();
+            controlador.inicializarDatos(profesor.getIdProfesor());
+            Scene escena = new Scene(vista);
+            Stage escenario = new Stage();
+            escenario.setTitle("Seleccionar fotografía del profesor");
+            escenario.initModality(Modality.APPLICATION_MODAL);
+            escenario.setScene(escena);
+            escenario.showAndWait();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
 }
